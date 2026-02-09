@@ -1,0 +1,8 @@
+export const SUSPICIOUS_BEHAVIOR_DEFAULTS = {
+  SIMILARITY_THRESHOLD: 0.009,      
+  STILL_DEVICE_THRESHOLD: 0.01,     
+  RECTANGLE_DRIFT_DELTA: 0.01,     
+  MINIMUM_CONFIDENCE: 0.1,          
+  MINIMUM_ASPECT_RATIO: 0.3,        
+  CHECK_INTERVAL: 5,                
+} as const;
