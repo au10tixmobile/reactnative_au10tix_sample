@@ -1,0 +1,50 @@
+buildscript {
+    ext {
+        buildToolsVersion = "36.0.0"
+        minSdkVersion = 26
+        compileSdkVersion = 36
+        targetSdkVersion = 36
+        ndkVersion = "27.1.12297006"
+        kotlinVersion = "2.1.20"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://maven.pkg.github.com/au10tixmobile/android_artifacts'
+            credentials {
+                def githubProperties = new Properties()
+                def githubPropertiesFile = rootProject.file("github.properties")
+                def githubToken = System.getenv("GITHUB_TOKEN")
+                
+                if (githubPropertiesFile.exists()) {
+                    githubProperties.load(new FileInputStream(githubPropertiesFile))
+                    username = githubProperties['gpr.user'] ?: ''
+                    password = githubProperties['gpr.key'] ?: githubToken
+                } else if (githubToken) {
+                    username = ''
+                    password = githubToken
+                } else {
+                    throw new FileNotFoundException("GitHub credentials not found. Please either:\n1. Create android/github.properties with gpr.user and gpr.key, OR\n2. Set GITHUB_TOKEN environment variable")
+                }
+            }
+        }
+        maven {
+            url 'https://au10tix.jfrog.io/artifactory/au10tix-sdks-android'
+        }
+    }
+}
+
+apply plugin: "com.facebook.react.rootproject"
