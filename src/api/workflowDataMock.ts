@@ -1,5 +1,5 @@
 /**
- * Template workflow data used by the sample app.
+ * Template workflow data used by the sample app
  * Replace the value below with the real WORKFLOW_DATA provided by your backend/SDK team.
  *
  * WARNING: Do NOT commit real secrets or production workflow data to source control.
