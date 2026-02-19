@@ -14,8 +14,8 @@ const suspiciousBehaviorConfig = {
 
 const smFlow: SMFlow = {
   android: {
-    frontSDC: { enabled: true, showIntro: true, enableFileUpload: true },
-    backSDC: { enabled: true, enableFileUpload: true, sendFeatureResult: true },
+    sdcFront: { enabled: true, showIntro: true, enableFileUpload: true },
+    sdcBack: { enabled: true, enableFileUpload: true, sendFeatureResult: true },
     pfl: { enabled: true, showIntro: true, sendFeatureResult: true },
   },
   ios: {
