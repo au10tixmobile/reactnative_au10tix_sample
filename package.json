@@ -1,6 +1,6 @@
 {
   "name": "Au10tixSecureMeSampleApp",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -15,7 +15,7 @@
     "react-native": "0.82.1",
     "react-native-permissions": "^5.4.4",
     "react-native-safe-area-context": "^5.5.2",
-    "secureme-sdk": "file:../reactnative-secure.me-sdk",
+    "secureme-sdk": "^1.0.0",
     "styled-components": "^6.1.19"
   },
   "devDependencies": {

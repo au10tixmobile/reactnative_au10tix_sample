@@ -60,6 +60,9 @@ ios/Podfile.lock
 # React Native
 .metro-health-check*
 
+# Watchman cookies
+.watchman-cookie-*
+
 # Misc
 *.lock
 Gemfile.lock
