@@ -10,25 +10,33 @@ const fs = require('fs');
  */
 const defaultConfig = getDefaultConfig(__dirname);
 
-// Resolve the actual path (follow symlinks)
-const sdkSymlinkPath = path.resolve(__dirname, 'node_modules/secureme-sdk');
-const sdkPath = fs.existsSync(sdkSymlinkPath) && fs.lstatSync(sdkSymlinkPath).isSymbolicLink()
-  ? fs.realpathSync(sdkSymlinkPath)
-  : path.resolve(__dirname, '../reactnative-secure.me-sdk');
+// Prefer the npm package; fall back to local symlink for dev only if it exists
+const npmSdkPath = path.resolve(__dirname, 'node_modules/@au10tixorg/secureme-sdk');
+const symlinkPath = path.resolve(__dirname, 'node_modules/secureme-sdk');
+const localSdkPath = path.resolve(__dirname, '../reactnative-secure.me-sdk');
+
+let sdkPath;
+if (fs.existsSync(npmSdkPath)) {
+  sdkPath = npmSdkPath;
+} else if (fs.existsSync(symlinkPath) && fs.lstatSync(symlinkPath).isSymbolicLink()) {
+  sdkPath = fs.realpathSync(symlinkPath);
+} else if (fs.existsSync(localSdkPath)) {
+  sdkPath = localSdkPath;
+}
 
 const config = {
   watchFolders: [
     path.resolve(__dirname, 'node_modules'),
-    sdkPath,
+    ...(sdkPath ? [sdkPath] : []),
   ],
   resolver: {
     ...defaultConfig.resolver,
     nodeModulesPaths: [
       path.resolve(__dirname, 'node_modules'),
-      sdkPath,
+      ...(sdkPath ? [sdkPath] : []),
     ],
     extraNodeModules: {
-      'secureme-sdk': sdkPath,
+      ...(sdkPath ? { 'secureme-sdk': sdkPath } : {}),
     },
     sourceExts: [...(defaultConfig.resolver?.sourceExts || []), 'tsx', 'ts'],
     blockList: [/reactnative-secure\.me-sdk\/node_modules\/.*/],

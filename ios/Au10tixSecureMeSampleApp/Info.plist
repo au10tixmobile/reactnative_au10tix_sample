@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Au10tixSecureMeSampleApp</string>
+	<string>React Sample</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -33,12 +33,28 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>We need access to your camera to verify your identity using SecureMe</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to your photo library to select documents for identity verification</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+  <key>ITSAppUsesNonExemptEncryption</key>
+  <false/>
+  <key>NFCReaderUsageDescription</key>
+  <string>NFC Scan is needed to verify your identity</string>
+  <key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+  <array>
+    <string>A0000002471001</string>
+    <string>A0000002472001</string>
+    <string>0000000000000</string>
+  </array>
+  <key>NSCameraUsageDescription</key>
+  <string>Camera access is required to capture document and selfie photos for identity verification</string>
+  <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+  <string>Location access may be required for enhanced security verification</string>
+  <key>NSLocationUsageDescription</key>
+  <string>Location access may be required for enhanced security verification</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Location access may be required for enhanced security verification</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Microphone access is needed for voice consent functionality</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>Photo library access is needed to select images for verification</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -55,5 +71,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 </dict>
 </plist>

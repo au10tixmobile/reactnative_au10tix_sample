@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Alert, Linking, NativeModules } from 'react-native';
-import { getWorkflowData } from '../api/workflowDataMock';
 import { secureMeConfig } from '../config/secureme.config';
 import { PermissionService } from '../services/permissionService';
 
@@ -79,7 +78,7 @@ export const useInitSecureMe = () => {
    *
    * @returns {Promise<void>} Resolves when SDK flow completes or fails
    */
-  const handleStartKit = async () => {
+  const handleStartKit = async (workflowData: string) => {
     if (!cameraStatus) {
       Alert.alert(
         'Camera Permission Required',
@@ -92,11 +91,8 @@ export const useInitSecureMe = () => {
       return;
     }
 
-    let workflowData: string;
-    try {
-      workflowData = getWorkflowData();
-    } catch (error: any) {
-      showErrorAlert('Configuration Error', 'WORKFLOW_DATA not configured. See README.');
+    if (!workflowData) {
+      showErrorAlert('Workflow Required', 'Please paste your workflow response.');
       return;
     }
 
@@ -106,12 +102,12 @@ export const useInitSecureMe = () => {
       return;
     }
 
-    try {
-      // Pass empty flow and config to let SDK use OCS configuration from server
-      await sdk.start(workflowData, {}, {});
-    } catch (error: any) {
+    // Fire-and-forget: sdk.start launches the native overlay and never resolves on dismiss.
+    sdk.start(workflowData, {}, {}).catch((error: any) => {
       showErrorAlert('Verification failed', error?.message || 'Please try again or contact support.');
-    }
+    });
+    // Brief pause so the loading indicator is visible during the SDK launch transition.
+    await new Promise(resolve => setTimeout(resolve, 800));
   };
 
   return { isLoading, cameraStatus, handleStartKit };
