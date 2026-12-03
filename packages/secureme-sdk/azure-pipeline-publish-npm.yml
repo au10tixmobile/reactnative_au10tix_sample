@@ -1,0 +1,57 @@
+# Pipeline to build and publish the React Native SDK to npm registry
+# Triggers on merge to production branch
+#
+# Required pipeline variables (set in Variables tab):
+#   NPM_TOKEN   - npm access token with publish rights (mark as secret)
+
+trigger:
+  branches:
+    include:
+    - refs/heads/production
+
+name: $(date:yyyyMMdd)$(rev:.r)
+
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/production
+
+jobs:
+- job: Publish
+  displayName: Build and publish to npm
+  pool:
+    name: Azure Pipelines
+    vmImage: ubuntu-latest
+  steps:
+  - checkout: self
+    clean: true
+
+  - task: NodeTool@0
+    displayName: Set up Node.js
+    inputs:
+      versionSpec: '20.x'
+
+  - task: CmdLine@2
+    displayName: Install dependencies
+    env:
+      HUSKY: '0'
+    inputs:
+      script: npm ci --ignore-scripts
+
+  - task: CmdLine@2
+    displayName: Build SDK
+    inputs:
+      script: |
+        cd packages/secureme-sdk
+        npx bob build
+
+  - task: CmdLine@2
+    displayName: Publish to npm
+    env:
+      NPM_TOKEN: $(NPM_TOKEN)
+    inputs:
+      script: |
+        echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > ~/.npmrc
+        cd packages/secureme-sdk
+        npm publish --access public

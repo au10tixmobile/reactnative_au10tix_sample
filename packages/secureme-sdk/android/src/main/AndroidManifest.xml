@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.securemesdk">
+
+  <uses-permission android:name="android.permission.CAMERA" />
+  <!-- Needed by PFL audio recording (the native SDK checks it at init but never requests it)
+       and by Voice Consent. Host apps still request it at runtime. -->
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+</manifest>

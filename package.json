@@ -1,0 +1,8 @@
+{
+  "name": "au10tix-rn-sdk-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "sample"
+  ]
+}

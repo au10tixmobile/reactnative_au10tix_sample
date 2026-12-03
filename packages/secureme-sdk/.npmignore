@@ -1,0 +1,16 @@
+# Android build artifacts
+android/.gradle/
+android/build/
+android/.project
+android/.settings/
+
+# iOS build artifacts
+ios/build/
+
+# Example app
+example/
+
+# Source (lib/ is the published build output)
+__tests__/
+__fixtures__/
+__mocks__/
