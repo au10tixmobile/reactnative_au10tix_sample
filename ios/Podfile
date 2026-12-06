@@ -1,0 +1,88 @@
+source 'https://github.com/CocoaPods/Specs.git'
+# Load .env file if it exists
+def load_env_file
+  env_file = File.join(__dir__, '..', '.env')
+  if File.exist?(env_file)
+    File.readlines(env_file).each do |line|
+      line.strip!
+      next if line.empty? || line.start_with?('#')
+      key, value = line.split('=', 2)
+      ENV[key] = value if key && value
+    end
+  end
+end
+
+load_env_file
+
+github_token = ENV['GITHUB_TOKEN'] || raise('GITHUB_TOKEN not set. Please set it in .env file or as environment variable.')
+source "https://au10tixmobile:#{github_token}@github.com/au10tixmobile/iOS_Artifacts_cocoapods_spec.git"
+
+# Resolve scripts with node to allow for hoisting
+def node_require(script)
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve(
+      '#{script}',
+      {paths: [process.argv[1]]},
+    )", __dir__]).strip
+end
+
+node_require('react-native/scripts/react_native_pods.rb')
+node_require('react-native-permissions/scripts/setup.rb')
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+setup_permissions([
+  'Camera',
+  'PhotoLibrary',
+])
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'Au10tixSecureMeSampleApp' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+        # Some generated resource-bundle targets (e.g. react-native-permissions' privacy
+        # manifest bundle) don't inherit the project's deployment target and fall back to a
+        # stale default below what the current Xcode/SDK range supports.
+        if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < min_ios_version_supported.to_f
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+        end
+        # `fmt` (pulled in transitively by React Native's C++ core, and included by other pods
+        # such as glog) fails to compile under this Xcode's Clang: fmt/base.h unconditionally
+        # derives FMT_USE_CONSTEVAL from several feature-test macros, with no #ifndef guard — so
+        # a command-line override of FMT_USE_CONSTEVAL/FMT_CONSTEVAL, or of
+        # __cpp_lib_is_constant_evaluated (redefined again once libc++'s own headers load), gets
+        # silently clobbered. fmt/base.h does have one escape hatch that isn't re-derived by any
+        # header: it forces FMT_USE_CONSTEVAL=0 when __apple_build_version__ < 14000029 (a known
+        # "consteval is broken in Apple clang < 14" case). That macro is purely compiler-injected
+        # and nothing redefines it afterward, so spoofing it below that threshold reliably routes
+        # fmt down its non-consteval path. Applied to every target since any pod that transitively
+        # includes fmt's headers hits the same error.
+        existing = config.build_settings['OTHER_CPLUSPLUSFLAGS']
+        existing = existing.is_a?(Array) ? existing : (existing.nil? ? ['$(inherited)'] : [existing])
+        config.build_settings['OTHER_CPLUSPLUSFLAGS'] = existing + ['-U__apple_build_version__', '-D__apple_build_version__=12000000']
+      end
+    end
+  end
+end

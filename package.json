@@ -1,0 +1,44 @@
+{
+  "name": "Au10tixSecureMeSampleApp",
+  "version": "4.8.0",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.25.0",
+    "@react-native-clipboard/clipboard": "^1.16.3",
+    "@react-native/new-app-screen": "0.82.1",
+    "react": "19.1.5",
+    "react-native": "0.82.1",
+    "react-native-permissions": "^5.4.4",
+    "react-native-safe-area-context": "^5.5.2",
+    "@au10tixorg/secureme-sdk": "4.8.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@react-native-community/cli": "^20.0.0",
+    "@react-native-community/cli-platform-android": "20.0.0",
+    "@react-native-community/cli-platform-ios": "20.0.0",
+    "@react-native/babel-preset": "0.82.1",
+    "@react-native/metro-config": "0.82.1",
+    "@react-native/typescript-config": "0.82.1",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^29.5.13",
+    "@types/react": "19.1.1",
+    "@types/styled-components-react-native": "^5.2.5",
+    "babel-plugin-styled-components": "^2.1.4",
+    "jest": "^29.6.3",
+    "prettier": "2.8.8",
+    "react-test-renderer": "19.1.5",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
